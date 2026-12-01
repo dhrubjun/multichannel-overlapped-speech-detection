@@ -1,68 +1,256 @@
-# Deep Learning for Multichannel Overlapped Speech Detection
 
-This project studies overlapped speech detection in meeting recordings using deep learning.
 
-The main goal is to investigate whether spatial information from multiple microphones can improve overlapped speech detection compared with using only single-channel speech features.
+\# Deep Learning for Multichannel Overlapped Speech Detection
 
-## Project Goal
 
-The system will classify audio into three classes:
 
-- Silence
-- Single-speaker speech
-- Overlapping speech
+A KU Leuven Deep Learning course project investigating three-class speech-state detection using spectral, spatial, and pretrained neural audio features.
 
-The project will compare different types of audio features and deep-learning models.
 
-## Planned Experiments
 
-### 1. Single-channel baseline
-- 80 log-Mel features
-- Temporal Convolutional Network (TCN)
+\## Research Objective
 
-### 2. Multichannel model
-- Log-Mel features
-- Inter-channel Phase Difference (IPD)
-- TCN
 
-### 3. Pretrained speech model
-- WavLM features
-- TCN
 
-### 4. WavLM with spatial features
-- WavLM features
-- IPD spatial features
-- TCN
+Determine whether inter-channel phase difference (IPD) features improve overlapping-speech detection compared with single-channel spectral features and pretrained Pyannote representations.
 
-## Dataset
 
-The project will use the AMI Meeting Corpus.
 
-The main experiments will use far-field multichannel microphone recordings.
+Audio is classified every 10 ms into:
 
-The AMI dataset is not included in this repository.
 
-## Evaluation
 
-The main evaluation metrics will include:
+\- Class 0: No annotated speech
 
-- Precision
-- Recall
-- F1-score
-- Average Precision
-- Macro-F1
-- Confusion matrix
+\- Class 1: Single-speaker speech
 
-Special attention will be given to the overlapping-speech class.
+\- Class 2: Overlapping speech (two or more speakers)
 
-## Research Questions
 
-1. How well can a deep-learning model distinguish silence, single-speaker speech, and overlapping speech?
 
-2. Does multichannel spatial information improve overlapped speech detection compared with single-channel spectral features?
+\## Dataset
 
-3. Does spatial information still help when pretrained speech representations such as WavLM are used?
 
-## Current Status
 
-Project setup and dataset validation are currently in progress.
+We use 96 meetings from the AMI Meeting Corpus, including Edinburgh (ES) and Idiap (IS) recordings.
+
+
+
+| Split | Meetings | Valid frames |
+
+|---|---:|---:|
+
+| Training | 72 | 12,147,428 |
+
+| Development | 12 | 1,920,947 |
+
+| Test | 12 | 2,270,411 |
+
+
+
+The held-out test meetings have not yet been evaluated.
+
+
+
+The AMI dataset and generated feature arrays are not distributed in this repository.
+
+
+
+\## Models
+
+
+
+All four models use a Temporal Convolutional Network (SpeechTCN) for frame-wise classification.
+
+
+
+| Model | Input features | Dimensions | Status |
+
+|---|---|---:|---|
+
+| M1 | Log-Mel | 80 | Complete |
+
+| M2 | Log-Mel + IPD | 336 or 592 | Complete |
+
+| M3 | Frozen Pyannote representations | 128 | Complete |
+
+| M4 | Frozen Pyannote + IPD | 640 | Complete |
+
+
+
+\### M1: Single-Channel Baseline
+
+
+
+Uses 80 log-Mel spectral features extracted from microphone 01.
+
+
+
+\### M2: Multichannel Spatial Features
+
+
+
+Combines 80 log-Mel features with inter-channel phase difference (IPD), represented using cosine and sine.
+
+
+
+Evaluated configurations include two microphone pairs with 64 or 128 frequency bins and four pairs with 64 bins.
+
+
+
+\### M3: Pretrained Pyannote Features
+
+
+
+Uses 128-dimensional intermediate representations from frozen Pyannote Segmentation 3.0.
+
+
+
+\### M4: Pyannote + IPD
+
+
+
+Combines the 128-dimensional Pyannote features with 512 IPD features from four microphone pairs.
+
+
+
+M4 builds combined feature windows dynamically using existing M2 and M3 arrays.
+
+
+
+\## Development Results
+
+
+
+Mean results across three random seeds (42, 43, 44).
+
+
+
+| Model | Overlap AP | Overlap F1 | Macro-F1 |
+
+|---|---:|---:|---:|
+
+| M1 | 0.5735 | 0.5187 | 0.7411 |
+
+| M2 (4 pairs, 64 bins) | 0.7058 | 0.6347 | 0.7849 |
+
+| M3 | 0.7575 | 0.6723 | 0.8205 |
+
+| M4 | 0.7599 | 0.6803 | 0.8235 |
+
+
+
+M4 achieved the highest development scores, although the improvement over M3 was small.
+
+
+
+These results are from development data, not held-out test data.
+
+
+
+\## Training Protocol
+
+
+
+\- Sequence length: 200 frames (2 seconds)
+
+\- Training stride: 100 frames
+
+\- Development stride: 200 frames
+
+\- Optimizer: AdamW
+
+\- Learning rate: 0.001
+
+\- Weight decay: 0.0001
+
+\- Batch size: 8
+
+\- Maximum epochs: 20
+
+\- Early stopping patience: 5
+
+\- Loss: Unweighted cross-entropy, excluding invalid frames
+
+\- Checkpoint selection: Pooled development overlap AP
+
+\- Random seeds: 42, 43, 44
+
+
+
+\## Repository Structure
+
+
+
+\- `src/`: Models, features, dataset handling, training and evaluation
+
+\- `scripts/`: Dataset preparation, feature extraction, training and analysis
+
+\- `tests/`: Automated tests
+
+\- `docs/`: Experiment methodology and results
+
+\- `docs/results/`: CSV summaries
+
+
+
+\## Experiment Reports
+
+
+
+\- \[M1 Official Results](docs/m1\_official\_expanded\_baseline\_results.md)
+
+\- \[M2 Four-Pair Results](docs/m2\_4pair64\_official\_results.md)
+
+\- \[M3 Pyannote Results](docs/m3\_pyannote\_official\_results.md)
+
+\- \[M4 Pyannote + IPD Results](docs/m4\_pyannote\_ipd\_official\_results.md)
+
+
+
+\## Important Limitations
+
+
+
+Pyannote Segmentation 3.0 was pretrained using AMI data. Potential overlap between its pretraining data and the evaluation recordings must be considered when interpreting M3 and M4 results.
+
+
+
+The held-out test set remains reserved for final evaluation.
+
+
+
+\## Project Status
+
+
+
+Completed:
+
+\- AMI dataset preparation and label validation
+
+\- M1, M2, M3 and M4 feature pipelines
+
+\- Three-seed development evaluations
+
+\- Experiment result documentation
+
+
+
+Remaining:
+
+\- Common held-out test evaluation
+
+\- Per-meeting comparison
+
+\- Final research report
+
+
+
+\## Repository
+
+
+
+https://github.com/dhrubjun/multichannel-overlapped-speech-detection
+
+
+
