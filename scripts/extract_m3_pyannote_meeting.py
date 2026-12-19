@@ -1,4 +1,4 @@
-﻿"""Extract frozen Pyannote intermediate features for one AMI meeting."""
+"""Extract frozen Pyannote intermediate features for one AMI meeting."""
 
 import argparse
 import json
@@ -34,24 +34,27 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--meeting", required=True)
     parser.add_argument("--cpu-threads", type=int, default=4)
+    parser.add_argument("--ami-root", type=Path, default=AMI)
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument("--checkpoint", type=Path, default=CHECKPOINT)
     args = parser.parse_args()
 
     meeting = args.meeting
 
     audio_path = (
-        AMI / meeting / "audio"
+        args.ami_root / meeting / "audio"
         / f"{meeting}.Array1-01.wav"
     )
     label_path = LABEL_DIR / f"{meeting}_frame_labels.npz"
 
-    for path in (audio_path, label_path, CHECKPOINT):
+    for path in (audio_path, label_path, args.checkpoint):
         if not path.is_file():
             raise FileNotFoundError(path)
 
-    OUT.mkdir(parents=True, exist_ok=True)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    destination = OUT / f"{meeting}_m3_128.npy"
-    metadata_path = OUT / f"{meeting}_m3_128.json"
+    destination = args.output_dir / f"{meeting}_m3_128.npy"
+    metadata_path = args.output_dir / f"{meeting}_m3_128.json"
 
     if destination.exists() or metadata_path.exists():
         raise FileExistsError(
@@ -106,7 +109,7 @@ def main():
         Resolution,
     ])
 
-    model = Model.from_pretrained(str(CHECKPOINT))
+    model = Model.from_pretrained(str(args.checkpoint))
     if model is None:
         raise RuntimeError("Could not load Pyannote model")
 
