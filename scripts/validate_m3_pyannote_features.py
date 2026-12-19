@@ -1,16 +1,23 @@
-﻿"""Audit all official AMI M3 Pyannote feature arrays."""
+"""Audit all official AMI M3 Pyannote feature arrays."""
 
 import csv
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "outputs/dataset_audit/official_es_is"
-FEATURES = ROOT / "outputs/features/m3_pyannote_128"
+FEATURES = Path(os.environ.get(
+    "M3_FEATURE_DIR",
+    str(ROOT / "outputs/features/m3_pyannote_128")
+))
 LABELS = ROOT / "outputs/labels"
-REPORT = ROOT / "docs/results/m3_pyannote_feature_audit.csv"
+REPORT = Path(os.environ.get(
+    "M3_AUDIT_REPORT",
+    str(ROOT / "docs/results/m3_pyannote_feature_audit.csv")
+))
 
 SPLITS = {
     "train": 72,
