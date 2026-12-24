@@ -1,0 +1,372 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.2576875115211448,
+    "dev_loss": 0.24046241222518172,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7548183912312885,
+    "overlap_f1": 0.6661644240580566,
+    "overlap_precision": 0.7766351295763061,
+    "overlap_recall": 0.5832074069745113,
+    "macro_f1": 0.8187925779509477,
+    "confusion_matrix": [
+      [
+        326853,
+        50878,
+        311
+      ],
+      [
+        60491,
+        1342855,
+        19780
+      ],
+      [
+        903,
+        49020,
+        69856
+      ]
+    ],
+    "train_seconds": 937.0339024999994,
+    "train_loading_seconds": 250.32795380028983,
+    "train_nonloading_seconds": 686.7059486997096,
+    "dev_seconds": 23.146858899999643,
+    "dev_loading_seconds": 11.522820900125225,
+    "dev_nonloading_seconds": 11.624037999874417,
+    "epoch_seconds": 960.180761399999
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.2500473939013032,
+    "dev_loss": 0.24346906842740382,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7529679744404192,
+    "overlap_f1": 0.6657956225263458,
+    "overlap_precision": 0.7762840399862116,
+    "overlap_recall": 0.5828400637841358,
+    "macro_f1": 0.8183258519667378,
+    "confusion_matrix": [
+      [
+        317365,
+        60321,
+        356
+      ],
+      [
+        49503,
+        1353860,
+        19763
+      ],
+      [
+        880,
+        49087,
+        69812
+      ]
+    ],
+    "train_seconds": 964.9271154999988,
+    "train_loading_seconds": 265.22660690003613,
+    "train_nonloading_seconds": 699.7005085999626,
+    "dev_seconds": 39.0201040000029,
+    "dev_loading_seconds": 26.38408189995971,
+    "dev_nonloading_seconds": 12.636022100043192,
+    "epoch_seconds": 1003.9472195000017
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.24716207678011293,
+    "dev_loss": 0.25204907992230524,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7510181949795153,
+    "overlap_f1": 0.6496226124843065,
+    "overlap_precision": 0.800790330079033,
+    "overlap_recall": 0.5464647392280784,
+    "macro_f1": 0.8124453808392852,
+    "confusion_matrix": [
+      [
+        316976,
+        60668,
+        398
+      ],
+      [
+        49967,
+        1357274,
+        15885
+      ],
+      [
+        963,
+        53361,
+        65455
+      ]
+    ],
+    "train_seconds": 1039.0130336000038,
+    "train_loading_seconds": 267.371027899786,
+    "train_nonloading_seconds": 771.6420057002179,
+    "dev_seconds": 41.342632899999444,
+    "dev_loading_seconds": 28.597826400058693,
+    "dev_nonloading_seconds": 12.74480649994075,
+    "epoch_seconds": 1080.3556665000033
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.2449251284279381,
+    "dev_loss": 0.24394139910322235,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.759067693815687,
+    "overlap_f1": 0.6679324511102716,
+    "overlap_precision": 0.7818483104552478,
+    "overlap_recall": 0.5829903405438349,
+    "macro_f1": 0.8177878155698869,
+    "confusion_matrix": [
+      [
+        315177,
+        62553,
+        312
+      ],
+      [
+        49549,
+        1354405,
+        19172
+      ],
+      [
+        634,
+        49315,
+        69830
+      ]
+    ],
+    "train_seconds": 929.430990199995,
+    "train_loading_seconds": 256.6433265001542,
+    "train_nonloading_seconds": 672.7876636998408,
+    "dev_seconds": 40.37529099999665,
+    "dev_loading_seconds": 28.289875299902633,
+    "dev_nonloading_seconds": 12.085415700094018,
+    "epoch_seconds": 969.8062811999916
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.24275802080185313,
+    "dev_loss": 0.2419857804953816,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7595325326608449,
+    "overlap_f1": 0.6731008248276901,
+    "overlap_precision": 0.7717453497284867,
+    "overlap_recall": 0.5968158024361533,
+    "macro_f1": 0.8213882692120195,
+    "confusion_matrix": [
+      [
+        321748,
+        56005,
+        289
+      ],
+      [
+        53692,
+        1348580,
+        20854
+      ],
+      [
+        969,
+        47324,
+        71486
+      ]
+    ],
+    "train_seconds": 972.074088399997,
+    "train_loading_seconds": 262.3654697997554,
+    "train_nonloading_seconds": 709.7086186002416,
+    "dev_seconds": 39.709139600003255,
+    "dev_loading_seconds": 27.947735200068564,
+    "dev_nonloading_seconds": 11.76140439993469,
+    "epoch_seconds": 1011.7832280000002
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.23994993145929208,
+    "dev_loss": 0.24512831780893074,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7530233596758824,
+    "overlap_f1": 0.6758656051567772,
+    "overlap_precision": 0.7482362243036127,
+    "overlap_recall": 0.616259945399444,
+    "macro_f1": 0.8211375567570172,
+    "confusion_matrix": [
+      [
+        318958,
+        58280,
+        804
+      ],
+      [
+        52673,
+        1346420,
+        24033
+      ],
+      [
+        511,
+        45453,
+        73815
+      ]
+    ],
+    "train_seconds": 954.3695561999994,
+    "train_loading_seconds": 262.55224140000064,
+    "train_nonloading_seconds": 691.8173147999987,
+    "dev_seconds": 38.90255780000007,
+    "dev_loading_seconds": 26.84865329998138,
+    "dev_nonloading_seconds": 12.053904500018689,
+    "epoch_seconds": 993.2721139999994
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.23691701486226605,
+    "dev_loss": 0.24925476274803937,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7556237641199186,
+    "overlap_f1": 0.6587625046313448,
+    "overlap_precision": 0.8067541078818091,
+    "overlap_recall": 0.5566501640521293,
+    "macro_f1": 0.8160710104328661,
+    "confusion_matrix": [
+      [
+        330980,
+        46751,
+        311
+      ],
+      [
+        66285,
+        1341181,
+        15660
+      ],
+      [
+        1138,
+        51966,
+        66675
+      ]
+    ],
+    "train_seconds": 987.0699133000016,
+    "train_loading_seconds": 264.1249598997456,
+    "train_nonloading_seconds": 722.944953400256,
+    "dev_seconds": 40.05481359999976,
+    "dev_loading_seconds": 28.55221459999302,
+    "dev_nonloading_seconds": 11.50259900000674,
+    "epoch_seconds": 1027.1247269000014
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.23326634775209013,
+    "dev_loss": 0.26826657499798356,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7577835084220731,
+    "overlap_f1": 0.6717211296063751,
+    "overlap_precision": 0.7729094918900127,
+    "overlap_recall": 0.5939605440018701,
+    "macro_f1": 0.8190895897838297,
+    "confusion_matrix": [
+      [
+        329164,
+        48445,
+        433
+      ],
+      [
+        66549,
+        1336107,
+        20470
+      ],
+      [
+        1066,
+        47569,
+        71144
+      ]
+    ],
+    "train_seconds": 941.514423200002,
+    "train_loading_seconds": 259.2650883004608,
+    "train_nonloading_seconds": 682.2493348995413,
+    "dev_seconds": 40.015213399994536,
+    "dev_loading_seconds": 27.888318000164873,
+    "dev_nonloading_seconds": 12.126895399829664,
+    "epoch_seconds": 981.5296365999966
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.22935212455096435,
+    "dev_loss": 0.2661321045186825,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7561559952195704,
+    "overlap_f1": 0.6770744528218713,
+    "overlap_precision": 0.6745413566231915,
+    "overlap_recall": 0.6796266457392365,
+    "macro_f1": 0.8143635476964288,
+    "confusion_matrix": [
+      [
+        300901,
+        76491,
+        650
+      ],
+      [
+        42019,
+        1342480,
+        38627
+      ],
+      [
+        997,
+        37377,
+        81405
+      ]
+    ],
+    "train_seconds": 949.6160522999999,
+    "train_loading_seconds": 257.78732010009116,
+    "train_nonloading_seconds": 691.8287321999087,
+    "dev_seconds": 38.35525100000086,
+    "dev_loading_seconds": 27.228987699912977,
+    "dev_nonloading_seconds": 11.126263300087885,
+    "epoch_seconds": 987.9713033000007
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.2250970995021428,
+    "dev_loss": 0.27121058943166265,
+    "train_valid_frame_occurrences": 24287707,
+    "train_batches_processed": 15841,
+    "dev_valid_frames": 1920947,
+    "overlap_ap": 0.7539101460044185,
+    "overlap_f1": 0.6741454929374392,
+    "overlap_precision": 0.761047171000126,
+    "overlap_recall": 0.605055978092988,
+    "macro_f1": 0.8192828033217064,
+    "confusion_matrix": [
+      [
+        323516,
+        53967,
+        559
+      ],
+      [
+        60629,
+        1340301,
+        22196
+      ],
+      [
+        1207,
+        46099,
+        72473
+      ]
+    ],
+    "train_seconds": 969.3915040000065,
+    "train_loading_seconds": 259.64367999965907,
+    "train_nonloading_seconds": 709.7478240003475,
+    "dev_seconds": 39.075826100000995,
+    "dev_loading_seconds": 27.517183100142574,
+    "dev_nonloading_seconds": 11.55864299985842,
+    "epoch_seconds": 1008.4673301000075
+  }
+]

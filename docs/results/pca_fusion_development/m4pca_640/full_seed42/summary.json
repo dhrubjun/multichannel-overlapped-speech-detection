@@ -1,0 +1,18 @@
+{
+  "model": "M4-PCA",
+  "model_name": "m4pca",
+  "seed": 42,
+  "mode": "full",
+  "parameters": 164739,
+  "epochs_completed": 12,
+  "best_epoch": 7,
+  "best_overlap_ap": 0.7633619066215828,
+  "best_overlap_f1": 0.685630417175663,
+  "best_macro_f1": 0.8235068610170438,
+  "early_stopped": true,
+  "dataset_initialization_seconds": 1.5261143000006996,
+  "total_seconds": 8641.402529500001,
+  "total_hours": 2.400389591527778,
+  "checkpoint": "C:\\Master 1st Sem\\Deep Learning\\Project\\multichannel-overlapped-speech-detection\\outputs\\training\\m4pca_640\\full_seed42\\best_model.pt",
+  "completed_at": "2026-12-21T22:36:13.460346+00:00"
+}
