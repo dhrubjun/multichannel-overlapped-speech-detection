@@ -1,4 +1,4 @@
-﻿"""Train and benchmark M2-PCA using the original SpeechTCN."""
+﻿"""Train and benchmark M2-PCA, M2-B and M2-C."""
 
 import argparse
 import math
@@ -34,7 +34,6 @@ from scripts.train_all_pairs import (
     random_subset,
     sequential_subset,
     validate_sample,
-    validate_checkpoint,
 )
 
 from scripts.train_pca_fusion import (
@@ -42,16 +41,117 @@ from scripts.train_pca_fusion import (
     set_seed,
 )
 
-from src.models.tcn import SpeechTCN
+from src.models.m2_fusion_tcn import (
+    MODEL_NAMES,
+    MODEL_SPECS,
+    build_m2_model,
+    tracked_m2_weights,
+)
 from src.training.engine import train_one_epoch
 from src.training.evaluation import evaluate_model
 from src.training.early_stopping import EarlyStopping
 
 
+def validate_m2_updates(model, initial_weights):
+
+    current = tracked_m2_weights(model)
+
+    for name, before in initial_weights.items():
+
+        after = current[name]
+
+        if not torch.isfinite(after).all().item():
+
+            raise RuntimeError(
+                f"Nonfinite weights: {name}"
+            )
+
+        if torch.equal(before, after.detach()):
+
+            raise RuntimeError(
+                f"Optimizer failed to update: {name}"
+            )
+
+        print(f"Optimizer update: {name}: PASS")
+
+
+def validate_m2_checkpoint(
+    path,
+    model,
+    config,
+    best_epoch,
+    best_ap,
+):
+
+    checkpoint = torch.load(
+        path,
+        map_location="cpu",
+        weights_only=True,
+    )
+
+    if checkpoint["epoch"] != best_epoch:
+
+        raise RuntimeError(
+            "Checkpoint epoch mismatch"
+        )
+
+    if checkpoint["dev_metrics"]["overlap_ap"] != best_ap:
+
+        raise RuntimeError(
+            "Checkpoint AP mismatch"
+        )
+
+    if checkpoint["config"] != config:
+
+        raise RuntimeError(
+            "Checkpoint configuration mismatch"
+        )
+
+    restored = build_m2_model(
+        config["model_name"]
+    )
+
+    restored.load_state_dict(
+        checkpoint["model_state_dict"],
+        strict=True,
+    )
+
+    restored_state = restored.state_dict()
+
+    for name, value in model.state_dict().items():
+
+        if not torch.equal(
+            value,
+            restored_state[name],
+        ):
+
+            raise RuntimeError(
+                f"Checkpoint weight mismatch: {name}"
+            )
+
+    optimizer = torch.optim.AdamW(
+        restored.parameters(),
+        lr=config["learning_rate"],
+        weight_decay=config["weight_decay"],
+    )
+
+    optimizer.load_state_dict(
+        checkpoint["optimizer_state_dict"]
+    )
+
+    print("Checkpoint reload validation: PASS")
+
+
 def parse_args():
 
     parser = argparse.ArgumentParser(
-        description="Train M2-PCA"
+        description="Train M2-PCA, M2-B and M2-C"
+    )
+
+    parser.add_argument(
+        "--model",
+        choices=MODEL_NAMES,
+        default="m2pca",
     )
 
     parser.add_argument("--seed", type=int, default=42)
@@ -162,6 +262,8 @@ def main():
 
     args = parse_args()
 
+    spec = MODEL_SPECS[args.model]
+
     mode = (
         "smoke" if args.smoke
         else "benchmark" if args.benchmark
@@ -177,7 +279,7 @@ def main():
     if output is None:
 
         output = (
-            ROOT / "outputs/training/m2pca_592"
+            ROOT / "outputs/training" / spec["directory"]
             / f"{mode}_seed{args.seed}"
         )
 
@@ -195,7 +297,7 @@ def main():
     )
 
     print("=" * 65)
-    print("M2-PCA TRAINING")
+    print(f"{spec['name']} TRAINING")
     print("=" * 65)
     print("Mode:", mode)
     print("Seed:", args.seed)
@@ -319,8 +421,8 @@ def main():
         len(full_dev) / args.batch_size
     )
 
-    model = SpeechTCN(
-        input_features=INPUT_DIM
+    model = build_m2_model(
+        args.model
     ).to("cpu")
 
     parameters = sum(
@@ -329,7 +431,7 @@ def main():
         if p.requires_grad
     )
 
-    if parameters != 161667:
+    if parameters != spec["parameters"]:
 
         raise RuntimeError(
             f"Incorrect model parameter count: {parameters}"
@@ -353,9 +455,17 @@ def main():
     )
 
     config = {
-        "model": "M2-PCA",
-        "model_name": "m2pca",
-        "architecture": "SpeechTCN",
+        "model": spec["name"],
+        "model_name": args.model,
+        "architecture": (
+            "SpeechTCN"
+            if args.model == "m2pca"
+            else "M2FusionTCN"
+        ),
+        "projection_dim": (
+            None if args.model == "m2pca" else 128
+        ),
+        "fused_dimensions": spec["fused_dim"],
         "mode": mode,
         "seed": args.seed,
         "parameters": parameters,
@@ -444,6 +554,7 @@ def main():
     print("Used development sequences:", len(dev_ds))
     print("Input dimensions:", INPUT_DIM)
     print("Parameters:", parameters)
+    print("Fused dimensions:", spec["fused_dim"])
     print("Receptive field:", model.receptive_field)
     print("Output:", output)
 
@@ -453,9 +564,10 @@ def main():
         INPUT_DIM,
     )
 
-    initial_weights = (
-        model.input_projection.weight.detach().clone()
-    )
+    initial_weights = {
+        name: value.detach().clone()
+        for name, value in tracked_m2_weights(model).items()
+    } if args.smoke else {}
 
     stopping = EarlyStopping(
         patience=args.patience
@@ -639,7 +751,7 @@ def main():
             )
 
             benchmark = {
-                "model": "M2-PCA",
+                "model": spec["name"],
                 "seed": args.seed,
                 "parameters": parameters,
                 "dataset_initialization_seconds": dataset_seconds,
@@ -749,21 +861,15 @@ def main():
 
     if args.smoke:
 
-        if torch.equal(
-            initial_weights,
-            model.input_projection.weight.detach(),
-        ):
-
-            raise RuntimeError(
-                "Optimizer failed to update model weights"
-            )
-
-        print("Optimizer update validation: PASS")
-
-        validate_checkpoint(
-            output / "best_model.pt",
-            INPUT_DIM,
+        validate_m2_updates(
             model,
+            initial_weights,
+        )
+
+        validate_m2_checkpoint(
+            output / "best_model.pt",
+            model,
+            config,
             stopping.best_epoch,
             stopping.best_score,
         )
@@ -776,8 +882,8 @@ def main():
     elapsed = time.perf_counter() - run_started
 
     summary = {
-        "model": "M2-PCA",
-        "model_name": "m2pca",
+        "model": spec["name"],
+        "model_name": args.model,
         "seed": args.seed,
         "mode": mode,
         "parameters": parameters,
@@ -803,11 +909,11 @@ def main():
 
     if args.smoke:
 
-        print("M2-PCA SMOKE TEST PASSED")
+        print(f"{spec['name']} SMOKE TEST PASSED")
 
     else:
 
-        print("M2-PCA TRAINING COMPLETED")
+        print(f"{spec['name']} TRAINING COMPLETED")
 
     print("=" * 65)
     print("Best epoch:", stopping.best_epoch)
