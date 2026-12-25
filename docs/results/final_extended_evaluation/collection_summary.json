@@ -1,0 +1,10 @@
+{
+  "original_test_evaluations": 12,
+  "new_test_evaluations": 18,
+  "new_development_verifications": 18,
+  "total_test_evaluations": 30,
+  "model_configurations": 10,
+  "test_frames_per_run": 2270411,
+  "maximum_development_metric_error": 2.65015787093148e-11,
+  "total_new_test_seconds": 752.4878056999441
+}
