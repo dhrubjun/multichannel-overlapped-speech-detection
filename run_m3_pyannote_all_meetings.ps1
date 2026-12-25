@@ -6,7 +6,8 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
 $audit = Join-Path $root "outputs\dataset_audit\official_es_is"
-$output = Join-Path $root "outputs\features\m3_pyannote_128"
+$amiRoot = "D:\amicorpus"
+$output = "D:\DeepLearning_AMI\m3_pyannote_128"
 $logs = Join-Path $root "outputs\logs\m3_pyannote"
 
 New-Item -ItemType Directory -Force -Path $logs | Out-Null
@@ -68,7 +69,7 @@ foreach ($meeting in $meetings) {
 
     # Run Python through cmd.exe so that stderr warnings are
     # recorded in the log without becoming PowerShell errors.
-    $command = "`"$python`" `"scripts\extract_m3_pyannote_meeting.py`" --meeting `"$meeting`" --cpu-threads 4 > `"$log`" 2>&1"
+    $command = "`"$python`" `"scripts\extract_m3_pyannote_meeting.py`" --meeting `"$meeting`" --cpu-threads 4 --ami-root `"$amiRoot`" --output-dir `"$output`" > `"$log`" 2>&1"
 
     & cmd.exe /d /s /c $command
 

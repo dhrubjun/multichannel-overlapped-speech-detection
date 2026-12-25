@@ -1,15 +1,22 @@
-﻿"""Calculate train-only normalization for M3 Pyannote features."""
+"""Calculate train-only normalization for M3 Pyannote features."""
 
+import os
 from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 
 AUDIT = ROOT / "outputs/dataset_audit/official_es_is"
-FEATURES = ROOT / "outputs/features/m3_pyannote_128"
+FEATURES = Path(os.environ.get(
+    "M3_FEATURE_DIR",
+    str(ROOT / "outputs/features/m3_pyannote_128")
+))
 LABELS = ROOT / "outputs/labels"
 
-OUTPUT = AUDIT / "m3_pyannote_train_stats.npz"
+OUTPUT = Path(os.environ.get(
+    "M3_STATS_OUTPUT",
+    str(AUDIT / "m3_pyannote_train_stats.npz")
+))
 
 DIM = 128
 BLOCK = 20000

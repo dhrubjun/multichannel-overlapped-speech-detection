@@ -1,0 +1,18 @@
+{
+  "model": "M4-B",
+  "model_name": "m4b",
+  "seed": 43,
+  "mode": "full",
+  "parameters": 222339,
+  "epochs_completed": 9,
+  "best_epoch": 4,
+  "best_overlap_ap": 0.7619567573699786,
+  "best_overlap_f1": 0.6832413643276125,
+  "best_macro_f1": 0.8246211103786688,
+  "early_stopped": true,
+  "dataset_initialization_seconds": 1.9855535999995482,
+  "total_seconds": 7604.372240500001,
+  "total_hours": 2.1123256223611113,
+  "checkpoint": "C:\\Master 1st Sem\\Deep Learning\\Project\\multichannel-overlapped-speech-detection\\outputs\\training\\m4b_projection_256\\full_seed43\\best_model.pt",
+  "completed_at": "2026-12-23T01:20:01.054783+00:00"
+}
