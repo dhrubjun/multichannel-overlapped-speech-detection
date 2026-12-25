@@ -1,0 +1,18 @@
+{
+  "model": "M2-C",
+  "model_name": "m2c",
+  "seed": 42,
+  "mode": "smoke",
+  "parameters": 240899,
+  "epochs_completed": 1,
+  "best_epoch": 1,
+  "best_overlap_ap": 0.10147149238799846,
+  "best_overlap_f1": 0.0,
+  "best_macro_f1": 0.27995906215109784,
+  "early_stopped": false,
+  "dataset_initialization_seconds": 1.5637387999959174,
+  "total_seconds": 0.6533409999974538,
+  "total_hours": 0.00018148361111040381,
+  "checkpoint": "C:\\Master 1st Sem\\Deep Learning\\Project\\multichannel-overlapped-speech-detection\\outputs\\training\\m2c_gated_128\\smoke_seed42\\best_model.pt",
+  "completed_at": "2026-12-24T19:25:32.736534+00:00"
+}

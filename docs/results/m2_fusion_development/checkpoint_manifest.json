@@ -1,0 +1,44 @@
+[
+  {
+    "model": "m2b",
+    "seed": 42,
+    "checkpoint": "outputs\\training\\m2b_projection_256\\full_seed42\\best_model.pt",
+    "sha256": "9e256a6f347d91319f9ab5329da187ddfe398c36ceecfb6af53c65c4af5b32f3",
+    "bytes": 2634339
+  },
+  {
+    "model": "m2b",
+    "seed": 43,
+    "checkpoint": "outputs\\training\\m2b_projection_256\\full_seed43\\best_model.pt",
+    "sha256": "32773d842cdebe0b56adc90b7caa4a7afc62373f470498e0a66c772ca9687282",
+    "bytes": 2634275
+  },
+  {
+    "model": "m2b",
+    "seed": 44,
+    "checkpoint": "outputs\\training\\m2b_projection_256\\full_seed44\\best_model.pt",
+    "sha256": "ad4737a7eb27d9ba552913e638c82150a0c2c2d0b5b6cea41578890ac27c3aac",
+    "bytes": 2634275
+  },
+  {
+    "model": "m2c",
+    "seed": 42,
+    "checkpoint": "outputs\\training\\m2c_gated_128\\full_seed42\\best_model.pt",
+    "sha256": "b9809e6b4daa40bd36d31b30209bff63114cbe01bd03f236f6bb1267446d120d",
+    "bytes": 2932995
+  },
+  {
+    "model": "m2c",
+    "seed": 43,
+    "checkpoint": "outputs\\training\\m2c_gated_128\\full_seed43\\best_model.pt",
+    "sha256": "29ce683c8fd1af649b46623822585a19edf1a5f27921c534f5a6849692b91a83",
+    "bytes": 2932995
+  },
+  {
+    "model": "m2c",
+    "seed": 44,
+    "checkpoint": "outputs\\training\\m2c_gated_128\\full_seed44\\best_model.pt",
+    "sha256": "7a274e10c8fa5c529051ede0a156f5ce193684a4ead23844b20819a36a1c69b7",
+    "bytes": 2932995
+  }
+]

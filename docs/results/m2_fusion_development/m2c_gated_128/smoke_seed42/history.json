@@ -1,0 +1,39 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.8240987068805459,
+    "dev_loss": 0.7676132315956071,
+    "train_valid_frame_occurrences": 24588,
+    "train_batches_processed": 16,
+    "dev_valid_frames": 24938,
+    "confusion_matrix": [
+      [
+        0,
+        4552,
+        0
+      ],
+      [
+        0,
+        18054,
+        0
+      ],
+      [
+        0,
+        2332,
+        0
+      ]
+    ],
+    "train_seconds": 0.49311849999503465,
+    "dev_seconds": 0.1159856000012951,
+    "epoch_seconds": 0.6091040999963298,
+    "train_loading_seconds": 0.05046619999484392,
+    "train_nonloading_seconds": 0.44265230000019073,
+    "dev_loading_seconds": 0.04102370000327937,
+    "dev_nonloading_seconds": 0.07496189999801572,
+    "overlap_ap": 0.10147149238799846,
+    "overlap_precision": 0.0,
+    "overlap_recall": 0.0,
+    "overlap_f1": 0.0,
+    "macro_f1": 0.27995906215109784
+  }
+]
