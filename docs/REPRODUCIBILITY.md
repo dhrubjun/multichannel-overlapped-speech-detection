@@ -381,3 +381,15 @@ checkpoint selection or threshold optimization.
 
 All diagnostic results are retained for transparency.
 
+
+## 16. Recorded software environment
+
+The installed package versions for the training,
+evaluation and Pyannote extraction environments
+are documented in:
+
+[Software environment](software_environment.md)
+
+The final regression test suite passed before
+integration into the main branch.
+
